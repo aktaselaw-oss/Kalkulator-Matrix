@@ -1,0 +1,898 @@
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
+
+body {
+
+    margin: 0;
+
+    padding: 30px 15px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    min-height: 100vh;
+
+    color: #29452f;
+
+    background:
+        linear-gradient(
+            135deg,
+            #effbea,
+            #ffffff,
+            #e2f5d9,
+            #f8fcf5
+        );
+
+    position: relative;
+
+    overflow-x: hidden;
+}
+
+
+/* ==========================================
+   DEKORASI HUTAN
+========================================== */
+
+.forest-decoration {
+
+    position: fixed;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    opacity: 0.15;
+
+}
+
+
+.tree-left {
+
+    left: -20px;
+
+    bottom: 5px;
+
+    font-size: 150px;
+
+}
+
+
+.tree-right {
+
+    right: -20px;
+
+    bottom: 0;
+
+    font-size: 160px;
+
+}
+
+
+.leaf-1 {
+
+    left: 8%;
+
+    top: 8%;
+
+    font-size: 55px;
+
+    transform:
+        rotate(-20deg);
+
+}
+
+
+.leaf-2 {
+
+    right: 10%;
+
+    top: 13%;
+
+    font-size: 70px;
+
+    transform:
+        rotate(25deg);
+
+}
+
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container {
+
+    width: 100%;
+
+    max-width: 950px;
+
+    margin: auto;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    padding: 35px 25px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4d7c0f,
+            #65a30d,
+            #84cc16
+        );
+
+    border-radius: 22px;
+
+    border: 4px solid #365314;
+
+    box-shadow:
+        0 7px 0 #365314,
+        0 15px 30px
+        rgba(54, 83, 20, 0.25);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+/* dekorasi kayu di header */
+
+.header::before {
+
+    content: "🪵";
+
+    position: absolute;
+
+    left: -20px;
+
+    bottom: -45px;
+
+    font-size: 150px;
+
+    opacity: 0.12;
+
+    transform:
+        rotate(-15deg);
+
+}
+
+
+.header::after {
+
+    content: "🍃";
+
+    position: absolute;
+
+    right: 10px;
+
+    top: -35px;
+
+    font-size: 130px;
+
+    opacity: 0.12;
+
+    transform:
+        rotate(20deg);
+
+}
+
+
+.forest-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.header h1 {
+
+    margin: 0 0 12px;
+
+    font-size: 34px;
+
+    text-shadow:
+        3px 3px 0 #365314;
+
+}
+
+
+.header p {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+}
+
+
+.subtitle {
+
+    margin-top: 15px;
+
+    font-size: 15px;
+
+    color: #f0fdf4;
+
+}
+
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card {
+
+    background: #ffffff;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    border-radius: 16px;
+
+    border: 3px solid #587044;
+
+    box-shadow:
+        0 5px 0 #8b6f47,
+        0 10px 20px
+        rgba(72, 95, 55, 0.12);
+
+}
+
+
+/* ==========================================
+   JUDUL
+========================================== */
+
+.card h2 {
+
+    margin-top: 0;
+
+    text-align: center;
+
+    color: #4d7c0f;
+
+    font-size: 22px;
+
+    padding-bottom: 12px;
+
+    border-bottom:
+        3px solid #a3e635;
+
+}
+
+
+/* ==========================================
+   PENGATURAN
+========================================== */
+
+.pengaturan {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 40px;
+
+    flex-wrap: wrap;
+
+    margin: 25px 0;
+
+}
+
+
+.input-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+.input-group label {
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+    color: #3f6212;
+
+}
+
+
+.input-group input {
+
+    width: 120px;
+
+    padding: 12px;
+
+    border: 3px solid #718355;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #29452f;
+
+    background: #f7fdf3;
+
+}
+
+
+.input-group input:focus {
+
+    outline: none;
+
+    border-color: #65a30d;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(101, 163, 13, 0.15);
+
+}
+
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.button-group {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-top: 20px;
+
+}
+
+
+.btn {
+
+    border: 3px solid #365314;
+
+    border-radius: 9px;
+
+    padding: 13px 20px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    box-shadow:
+        0 4px 0 #365314;
+
+}
+
+
+.btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 6px 0 #365314;
+
+}
+
+
+.btn:active {
+
+    transform:
+        translateY(3px);
+
+    box-shadow:
+        0 1px 0 #365314;
+
+}
+
+
+.btn-primary {
+
+    background: #84cc16;
+
+    color: #29452f;
+
+}
+
+
+.btn-primary:hover {
+
+    background: #a3e635;
+
+}
+
+
+.btn-success {
+
+    background: #4d7c0f;
+
+    color: white;
+
+}
+
+
+.btn-success:hover {
+
+    background: #3f6212;
+
+}
+
+
+.btn-danger {
+
+    background: #e7e5d9;
+
+    color: #5b4636;
+
+}
+
+
+.btn-danger:hover {
+
+    background: #d6d0bc;
+
+}
+
+
+/* ==========================================
+   PESAN
+========================================== */
+
+#pesan {
+
+    text-align: center;
+
+    margin: 20px 0;
+
+    min-height: 25px;
+
+    font-weight: bold;
+
+}
+
+
+.pesan-sukses {
+
+    color: #4d7c0f;
+
+}
+
+
+.pesan-error {
+
+    color: #b91c1c;
+
+}
+
+
+/* ==========================================
+   MATRIKS INPUT
+========================================== */
+
+#matriks {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    text-align: center;
+
+    padding: 10px;
+
+}
+
+
+.baris-matriks {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+.input-matriks {
+
+    width: 70px;
+
+    height: 48px;
+
+    margin: 5px;
+
+    border: 3px solid #718355;
+
+    border-radius: 7px;
+
+    background: #f7fdf3;
+
+    text-align: center;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #29452f;
+
+}
+
+
+.input-matriks:focus {
+
+    outline: none;
+
+    border-color: #65a30d;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(101, 163, 13, 0.15);
+
+}
+
+
+/* ==========================================
+   HASIL
+========================================== */
+
+#hasil {
+
+    overflow-x: auto;
+
+    text-align: center;
+
+}
+
+
+#hasil h3 {
+
+    color: #4d7c0f;
+
+    margin-top: 25px;
+
+    margin-bottom: 10px;
+
+    font-size: 20px;
+
+}
+
+
+/* ==========================================
+   TABEL HASIL
+========================================== */
+
+.tabel-hasil {
+
+    margin: 20px auto;
+
+    border-collapse: collapse;
+
+}
+
+
+.tabel-hasil td {
+
+    border: 3px solid #587044;
+
+    padding: 12px 20px;
+
+    min-width: 70px;
+
+    height: 60px;
+
+    background: #f8fcf5;
+
+    color: #29452f;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+}
+
+
+/* BARIS PERTAMA */
+
+.tabel-hasil tr:first-child td {
+
+    background: #e8f5dc;
+
+}
+
+
+/* ==========================================
+   PEMBATAS TENGAH [ A | I ]
+========================================== */
+
+.tabel-hasil td.pembatas-tengah {
+
+    border-left:
+        7px solid #8b6f47;
+
+    box-shadow:
+        inset 4px 0 0 #a3e635;
+
+}
+
+
+/* ==========================================
+   PECAHAN
+========================================== */
+
+.pecahan {
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    vertical-align: middle;
+
+    line-height: 1;
+
+    min-width: 30px;
+
+}
+
+
+.pembilang {
+
+    padding:
+        2px 5px 4px 5px;
+
+}
+
+
+.garis-pecahan {
+
+    width: 100%;
+
+    border-top:
+        2px solid #29452f;
+
+}
+
+
+.penyebut {
+
+    padding:
+        4px 5px 2px 5px;
+
+}
+
+
+/* ==========================================
+   INFO INVERS
+========================================== */
+
+.info-invers {
+
+    max-width: 700px;
+
+    margin: 15px auto;
+
+    padding: 15px;
+
+    border-left:
+        6px solid #8b6f47;
+
+    background: #f0f8e9;
+
+    border-radius: 8px;
+
+    text-align: left;
+
+    line-height: 1.6;
+
+}
+
+
+.info-invers strong {
+
+    color: #4d7c0f;
+
+}
+
+
+/* ==========================================
+   KOSONG
+========================================== */
+
+.kosong {
+
+    text-align: center;
+
+    padding: 25px;
+
+    color: #718096;
+
+    background: #f8faf6;
+
+    border-radius: 10px;
+
+    border:
+        2px dashed #a3c48a;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    color: #587044;
+
+    font-size: 14px;
+
+}
+
+
+.footer-icons {
+
+    font-size: 27px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding:
+            15px 10px;
+
+    }
+
+
+    .header {
+
+        padding:
+            25px 15px;
+
+    }
+
+
+    .header h1 {
+
+        font-size: 26px;
+
+    }
+
+
+    .card {
+
+        padding:
+            18px 12px;
+
+    }
+
+
+    .button-group {
+
+        flex-direction: column;
+
+    }
+
+
+    .btn {
+
+        width: 100%;
+
+    }
+
+
+    .input-matriks {
+
+        width: 55px;
+
+        height: 42px;
+
+        margin: 3px;
+
+    }
+
+
+    .tabel-hasil td {
+
+        padding:
+            9px 13px;
+
+        min-width: 55px;
+
+    }
+
+
+    .tabel-hasil td.pembatas-tengah {
+
+        border-left:
+            5px solid #8b6f47;
+
+        box-shadow:
+            inset 3px 0 0 #a3e635;
+
+    }
+
+
+    .tree-left {
+
+        font-size: 90px;
+
+    }
+
+
+    .tree-right {
+
+        font-size: 100px;
+
+    }
+
+}
