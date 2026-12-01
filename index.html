@@ -1,185 +1,195 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>🌳 Forest Gauss-Jordan</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#123d2a">
+<meta name="description" content="Kalkulator Matriks Metode Gauss-Jordan">
+<title>Forest Gauss-Jordan - Kalkulator Matriks</title>
+<style>
+:root{
+  --green-950:#092419;--green-900:#123d2a;--green-800:#185238;
+  --green-700:#23704b;--green-600:#2f8b5d;--green-100:#e9f5ed;
+  --cream:#f5f1e7;--white:#fff;--text:#173126;--muted:#607268;
+  --border:#cfe0d5;--danger:#a33b32;--shadow:0 18px 45px rgba(8,45,28,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text);background:
+  radial-gradient(circle at 10% 10%,rgba(47,139,93,.12),transparent 28%),
+  linear-gradient(180deg,#eaf4ec 0%,#f8f7f1 48%,#eaf3ec 100%);
+  min-height:100vh;
+}
+body:before,body:after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;opacity:.16;
+}
+body:before{width:260px;height:260px;border-radius:50%;background:#6eaa7f;left:-120px;top:15%}
+body:after{width:320px;height:320px;border-radius:50%;background:#8fc09b;right:-160px;bottom:5%}
+.container{width:min(1050px,calc(100% - 28px));margin:auto}
+header{
+  margin-top:18px;border-radius:28px;background:linear-gradient(135deg,var(--green-950),var(--green-700));
+  color:#fff;padding:34px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+header:after{
+  content:"";position:absolute;width:240px;height:240px;border:38px solid rgba(255,255,255,.07);
+  border-radius:50%;right:-80px;top:-110px;
+}
+.brand{font-size:clamp(28px,6vw,48px);font-weight:800;letter-spacing:-1.5px;margin:0 0 7px}
+.subtitle{margin:0;color:#d8eee0;font-size:clamp(14px,3vw,18px)}
+.badge{display:inline-block;margin-top:18px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px}
+.card{
+  background:rgba(255,255,255,.92);border:1px solid rgba(207,224,213,.9);
+  border-radius:24px;padding:24px;margin-top:18px;box-shadow:var(--shadow);
+}
+.card h2{margin:0 0 18px;font-size:20px;color:var(--green-900)}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+input[type=number]{
+  width:100%;padding:13px 14px;border:2px solid var(--border);border-radius:13px;
+  font:inherit;font-size:16px;background:#fbfdfb;outline:none;transition:.2s;
+}
+input[type=number]:focus{border-color:var(--green-600);box-shadow:0 0 0 4px rgba(47,139,93,.1)}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{
+  border:0;border-radius:13px;padding:12px 17px;font:700 14px inherit;cursor:pointer;
+  transition:transform .15s,filter .15s,box-shadow .15s;
+}
+button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+.primary{background:var(--green-700);color:#fff;box-shadow:0 7px 16px rgba(35,112,75,.2)}
+.secondary{background:#e5f1e8;color:var(--green-900)}
+.danger{background:#f7e5e3;color:var(--danger)}
+.matrix-wrap{overflow-x:auto;padding-bottom:3px}
+.matrix{border-collapse:separate;border-spacing:7px;margin:0 auto}
+.matrix td{padding:0}
+.matrix input{min-width:68px;text-align:center;padding:11px 7px}
+.empty{padding:26px 10px;color:var(--muted);text-align:center;border:2px dashed var(--border);border-radius:17px}
+.result-box{margin-top:18px}
+.result-title{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.status{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
+  background:var(--green-100);color:var(--green-800);font-size:12px;font-weight:800
+}
+.result-matrix td{font-weight:700}
+.solution{
+  margin-top:18px;padding:16px;border-radius:16px;background:#f0f7f1;border-left:4px solid var(--green-600);
+  line-height:1.65
+}
+.steps{margin-top:18px}
+.step{
+  border:1px solid var(--border);border-radius:15px;margin-top:9px;padding:13px 15px;background:#fbfdfb;
+}
+.step strong{color:var(--green-800)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 10px 35px}
+.small{font-size:12px;color:var(--muted);margin-top:8px}
+.error{color:var(--danger);font-weight:700;margin-top:10px}
+.large-matrix-editor{display:block;width:100%;min-height:280px;padding:13px;border:2px solid var(--border);border-radius:13px;background:#fbfdfb;font:13px/1.5 ui-monospace,monospace;color:var(--text);resize:vertical}
+.large-matrix-editor:focus{border-color:var(--green-600);box-shadow:0 0 0 4px rgba(47,139,93,.1);outline:none}
+.result-matrix input{min-width:68px;text-align:center;padding:10px 5px}
+@media(max-width:650px){.large-matrix-editor{min-height:220px;font-size:12px}}
+@media(max-width:650px){
+  .container{width:min(100% - 18px,1050px)}
+  header{padding:27px 20px;border-radius:22px;margin-top:9px}
+  .card{padding:18px;border-radius:20px}
+  .settings{grid-template-columns:1fr}
+  .buttons{display:grid;grid-template-columns:1fr}
+  button{width:100%;padding:14px}
+  .matrix{border-spacing:5px}
+  .matrix input{min-width:58px;padding:10px 5px}
+}
+</style>
 </head>
-
 <body>
+<div class="container">
+<header>
+  <h1 class="brand">🌿 Forest Gauss-Jordan</h1>
+  <p class="subtitle">Kalkulator Matriks dengan Metode Gauss-Jordan</p>
+  <span class="badge">🍃 Menjelajah Hutan Matriks 🍃</span>
+</header>
 
-    <!-- DEKORASI HUTAN -->
-    <div class="forest-decoration tree-left">🌲</div>
-    <div class="forest-decoration tree-right">🌳</div>
-    <div class="forest-decoration leaf-1">🍃</div>
-    <div class="forest-decoration leaf-2">🍃</div>
-
-    <div class="container">
-
-        <!-- HEADER -->
-        <div class="header">
-
-            <div class="forest-icon">
-                🌳
-            </div>
-
-            <h1>
-                🌿 Forest Gauss-Jordan
-            </h1>
-
-            <p>
-                Kalkulator Matriks dengan Metode Gauss-Jordan
-            </p>
-
-            <div class="subtitle">
-                🍃 Menjelajah Hutan Matriks 🍃
-            </div>
-
-        </div>
-
-
-        <!-- PENGATURAN -->
-        <div class="card">
-
-            <h2>🌱 Pengaturan Matriks</h2>
-
-            <div class="pengaturan">
-
-                <div class="input-group">
-
-                    <label for="baris">
-                        Jumlah Baris
-                    </label>
-
-                    <input
-                        type="number"
-                        id="baris"
-                        min="1"
-                        max="10"
-                        value="2"
-                    >
-
-                </div>
-
-
-                <div class="input-group">
-
-                    <label for="kolom">
-                        Jumlah Kolom
-                    </label>
-
-                    <input
-                        type="number"
-                        id="kolom"
-                        min="1"
-                        max="10"
-                        value="4"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <div class="button-group">
-
-                <button
-                    id="btnBuat"
-                    class="btn btn-primary"
-                >
-                    🌱 Buat Matriks
-                </button>
-
-
-                <button
-                    id="btnHitung"
-                    class="btn btn-success"
-                >
-                    🧮 Hitung Gauss-Jordan
-                </button>
-
-
-                <button
-                    id="btnReset"
-                    class="btn btn-danger"
-                >
-                    🍂 Reset
-                </button>
-
-            </div>
-
-        </div>
-
-
-        <!-- PESAN -->
-        <div id="pesan"></div>
-
-
-        <!-- INPUT MATRIKS -->
-        <div class="card">
-
-            <h2>🪵 Matriks Input</h2>
-
-            <div id="matriks">
-
-                <div class="kosong">
-
-                    Tentukan ukuran matriks,
-                    kemudian klik
-                    <b>"Buat Matriks"</b>.
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- HASIL -->
-        <div class="card">
-
-            <h2>🌲 Hasil Perhitungan</h2>
-
-            <div id="hasil">
-
-                <div class="kosong">
-
-                    Hasil Gauss-Jordan
-                    akan muncul di sini.
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- FOOTER -->
-        <div class="footer">
-
-            <div class="footer-icons">
-                🌳 🍃 🪵 🍃 🌳
-            </div>
-
-            <p>
-                Forest Gauss-Jordan
-            </p>
-
-            <p>
-                Mata Kuliah Aljabar
-            </p>
-
-        </div>
-
+<section class="card">
+  <h2>🌱 Pengaturan Matriks</h2>
+  <div class="settings">
+    <div>
+      <label for="rows">Jumlah Baris</label>
+      <input id="rows" type="number" min="1" max="1000" value="3" inputmode="numeric">
     </div>
+    <div>
+      <label for="cols">Jumlah Kolom</label>
+      <input id="cols" type="number" min="1" max="1000" value="4" inputmode="numeric">
+    </div>
+  </div>
+  <div class="buttons">
+    <button class="primary" onclick="createMatrix()">🌱 Buat Matriks</button>
+    <button class="primary" onclick="calculate()">🧮 Hitung Gauss-Jordan / RREF</button>
+    <button class="secondary" onclick="pasteExcel()">📋 Paste Excel</button>
+    <button class="secondary" onclick="copyMatrix()">📄 Salin Input</button>
+    <button class="secondary" onclick="downloadRref()">⬇️ Unduh RREF CSV</button>
+    <button class="secondary" onclick="downloadSteps()">📖 Unduh Langkah TXT</button>
+    <button class="danger" onclick="resetAll()">🍂 Reset</button>
+  </div>
+  <div class="small">Maksimal 1000 × 1000. Matriks besar menggunakan editor paste agar browser tetap ringan. Untuk sistem persamaan linear, gunakan kolom terakhir sebagai konstanta.</div>
+</section>
 
+<section class="card">
+  <h2>🪵 Matriks Input</h2>
+  <div id="matrixArea" class="empty">Tentukan ukuran matriks, kemudian klik "Buat Matriks".</div>
+</section>
 
-    <script src="script.js"></script>
+<section class="card result-box">
+  <div class="result-title">
+    <h2>🌲 Hasil Perhitungan</h2>
+    <span id="status" class="status" style="display:none">✓ Selesai</span>
+  </div>
+  <div id="resultArea" class="empty">Hasil Gauss-Jordan akan muncul di sini.</div>
+  <div id="solutionArea"></div>
+  <div id="stepsArea" class="steps"></div>
+</section>
 
+<footer>🌳 🍃 🪵 🍃 🌳<br><strong>Forest Gauss-Jordan</strong><br>Mata Kuliah Aljabar</footer>
+</div>
+
+<script>
+let currentRows=0,currentCols=0,matrixData=[];
+const MAX_DIM=1000, LARGE_THRESHOLD=4000, VIRTUAL_ROWS=24, GRID_ROW_HEIGHT=38;
+function num(id){const n=parseInt(document.getElementById(id).value,10);return Number.isFinite(n)?Math.max(1,Math.min(MAX_DIM,n)):1;}
+function syncCurrentData(){const ed=document.getElementById('largeMatrixInput');if(ed){const lines=ed.value.replace(/\r/g,'').split('\n');matrixData=Array.from({length:currentRows},(_,r)=>Array.from({length:currentCols},(_,c)=>((lines[r]||'').split('\t')[c]??'')));return;}if(currentRows&&currentCols){for(let r=0;r<currentRows;r++)for(let c=0;c<currentCols;c++){const el=document.getElementById(`m-${r}-${c}`);if(el)matrixData[r][c]=el.value;}}}
+function createMatrix(preserve=true){
+ if(preserve)syncCurrentData();
+ currentRows=num('rows');currentCols=num('cols');document.getElementById('rows').value=currentRows;document.getElementById('cols').value=currentCols;
+ const old=matrixData;matrixData=Array.from({length:currentRows},(_,r)=>Array.from({length:currentCols},(_,c)=>preserve?(old[r]?.[c]??'0'):'0'));
+ const area=document.getElementById('matrixArea');
+ if(currentRows*currentCols>LARGE_THRESHOLD){
+  area.innerHTML='';const viewport=document.createElement('div');viewport.className='matrix-wrap virtual-matrix-viewport';viewport.id='virtualMatrixViewport';viewport.style.cssText='max-height:600px;overflow:auto;border:1px solid var(--border);border-radius:12px;background:#fff;';
+  const table=document.createElement('table');table.className='matrix';table.style.cssText='border-collapse:separate;border-spacing:2px;';table.innerHTML='<tbody id=virtualMatrixBody></tbody>';viewport.append(table);area.append(viewport);
+  const note=document.createElement('p');note.className='small';note.textContent='Grid matriks 1000 × 1000 ditampilkan dengan scroll. Isi sel langsung; scroll vertikal untuk baris dan horizontal untuk kolom. Sistem hanya merender baris yang terlihat agar browser tidak berat.';area.append(note);renderVirtualRows(0);
+ }else{
+  let html='<div class="matrix-wrap"><table class="matrix"><tbody>';
+  for(let r=0;r<currentRows;r++){html+='<tr>';for(let c=0;c<currentCols;c++)html+=`<td><input type="number" step="any" value="${escapeHTML(matrixData[r][c])}" id="m-${r}-${c}" aria-label="Baris ${r+1}, Kolom ${c+1}" inputmode="decimal"></td>`;html+='</tr>';}
+  area.innerHTML=html+'</tbody></table></div>';
+ }
+ document.getElementById('resultArea').innerHTML='Hasil Gauss-Jordan akan muncul di sini.';document.getElementById('solutionArea').innerHTML='';document.getElementById('stepsArea').innerHTML='';document.getElementById('status').style.display='none';
+}
+function renderVirtualRows(start){const body=document.getElementById('virtualMatrixBody'),vp=document.getElementById('virtualMatrixViewport');if(!body||!vp)return;start=Math.max(0,Math.min(currentRows-VIRTUAL_ROWS,start));const end=Math.min(currentRows,start+VIRTUAL_ROWS);let html='';if(start)html+=`<tr><td colspan="${currentCols}" style="height:${start*GRID_ROW_HEIGHT}px;padding:0;border:0"></td></tr>`;for(let r=start;r<end;r++){html+='<tr>';for(let c=0;c<currentCols;c++){html+=`<td><input type="number" step="any" value="${escapeHTML(matrixData[r][c])}" aria-label="Baris ${r+1}, Kolom ${c+1}" data-vrow="${r}" data-vcol="${c}" style="width:76px;min-width:76px"></td>`;}html+='</tr>';}if(end<currentRows)html+=`<tr><td colspan="${currentCols}" style="height:${(currentRows-end)*GRID_ROW_HEIGHT}px;padding:0;border:0"></td></tr>`;body.innerHTML=html;body.querySelectorAll('input[data-vrow]').forEach(input=>input.addEventListener('input',e=>{matrixData[Number(e.target.dataset.vrow)][Number(e.target.dataset.vcol)]=e.target.value;}));if(!vp.dataset.bound){vp.dataset.bound='1';vp.addEventListener('scroll',()=>renderVirtualRows(Math.floor(vp.scrollTop/GRID_ROW_HEIGHT)));}}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function getMatrix(){if(!currentRows||!currentCols)createMatrix(false);if(document.getElementById('virtualMatrixViewport'))return matrixData.map(row=>row.map(v=>{const n=Number(String(v??'').replace(',','.'));if(!Number.isFinite(n))throw Error('Ada input angka yang tidak valid.');return String(v??'').trim()===''?0:n;}));const editor=document.getElementById('largeMatrixInput');if(editor){const lines=editor.value.replace(/\r/g,'').split('\n');return Array.from({length:currentRows},(_,r)=>{const line=lines[r]||'';const cells=line.includes('\t')?line.split('\t'):line.trim().split(/[ ,;]+/);return Array.from({length:currentCols},(_,c)=>{const raw=line.trim()===''?'':cells[c]??'';const v=raw===''?0:Number(String(raw).replace(',','.'));if(!Number.isFinite(v))throw Error(`Nilai baris ${r+1}, kolom ${c+1} tidak valid.`);return v;});});}
+ return Array.from({length:currentRows},(_,r)=>Array.from({length:currentCols},(_,c)=>{const el=document.getElementById(`m-${r}-${c}`);const v=el?Number(el.value):0;return Number.isFinite(v)?v:0;}));}
+function clean(x){if(Math.abs(x)<1e-10)return 0;const integer=Math.round(x);return Math.abs(x-integer)<1e-10?integer:Number(x.toPrecision(10));}
+function fmt(x){x=clean(x);return String(x);}
+function matrixText(a){return a.map(row=>row.map(fmt).join('\t')).join('\n');}
+function matrixCSV(a){return a.map(row=>row.map(v=>{const s=fmt(v);return /[\"\n,]/.test(s)?'\"'+s.replace(/\"/g,'\"\"')+'\"':s;}).join(',')).join('\n');}
+function matrixHTML(a){if(a.length*a[0].length>4000){const ta=document.createElement('textarea');ta.readOnly=true;ta.style.cssText='width:100%;min-height:280px;padding:12px;border:2px solid var(--border);border-radius:13px;background:#fbfdfb;font:13px/1.5 ui-monospace,monospace;';ta.value=matrixText(a);return ta.outerHTML;}let h='<div class="matrix-wrap"><table class="matrix result-matrix"><tbody>';for(const row of a)h+='<tr>'+row.map(v=>`<td><input type="text" value="${fmt(v)}" readonly></td>`).join('')+'</tr>';return h+'</tbody></table></div>';}
+function workerSource(){return `onmessage=function(ev){let a=ev.data.matrix,rows=a.length,cols=a[0].length,lead=0,pivots=[],ops=[],eps=1e-10;for(let r=0;r<rows&&lead<cols;r++){let best=r;for(let i=r+1;i<rows;i++)if(Math.abs(a[i][lead])>Math.abs(a[best][lead]))best=i;if(Math.abs(a[best][lead])<eps){lead++;r--;continue;}if(best!==r){let tmp=a[best];a[best]=a[r];a[r]=tmp;ops.push('Tukar R'+(r+1)+' ↔ R'+(best+1));}let pivot=a[r][lead];if(Math.abs(pivot-1)>eps){for(let j=0;j<cols;j++)a[r][j]/=pivot;ops.push('R'+(r+1)+' → R'+(r+1)+' ÷ ('+pivot+')');}for(let i=0;i<rows;i++){if(i===r)continue;let f=a[i][lead];if(Math.abs(f)>eps){for(let j=0;j<cols;j++)a[i][j]-=f*a[r][j];ops.push('R'+(i+1)+' → R'+(i+1)+' − ('+f+')R'+(r+1));}}pivots.push(lead);lead++;}for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)if(Math.abs(a[i][j])<eps)a[i][j]=0;postMessage({matrix:a,pivots,ops});};`}
+function calculate(){try{if(!currentRows||!currentCols)createMatrix(false);const a=getMatrix();if(a.length*a[0].length>=250000&&!confirm('Matriks sangat besar. Perhitungan RREF bisa membutuhkan waktu lama dan memori besar. Lanjutkan?'))return;const status=document.getElementById('status');status.style.display='inline-flex';status.textContent='⏳ Sedang menghitung RREF…';document.getElementById('resultArea').innerHTML='Perhitungan berjalan. Tampilan tetap responsif.';document.getElementById('solutionArea').innerHTML='';document.getElementById('stepsArea').innerHTML='';const blob=new Blob([workerSource()],{type:'text/javascript'}),url=URL.createObjectURL(blob),worker=new Worker(url);worker.onmessage=e=>{worker.terminate();URL.revokeObjectURL(url);const out=e.data;document.getElementById('resultArea').innerHTML=matrixHTML(out.matrix);status.textContent='✓ Selesai';const rank=out.pivots.length;let solution='';if(currentCols===currentRows+1){let inconsistent=out.matrix.some(row=>row.slice(0,-1).every(v=>Math.abs(v)<1e-10)&&Math.abs(row.at(-1))>1e-10);if(inconsistent)solution='<div class="solution"><strong>Kesimpulan:</strong> Sistem tidak memiliki solusi.</div>';else if(rank===currentRows)solution='<div class="solution"><strong>Solusi tunggal:</strong><br>'+out.matrix.slice(0,currentRows).map((row,i)=>`x<sub>${i+1}</sub> = ${fmt(row[currentCols-1])}`).join('<br>')+'</div>';else solution='<div class="solution"><strong>Kesimpulan:</strong> Sistem memiliki banyak solusi (variabel bebas).</div>'; }else solution=`<div class="solution"><strong>Rank matriks:</strong> ${rank}<br><strong>Kolom pivot:</strong> ${out.pivots.map(i=>i+1).join(', ')||'Tidak ada'}<br><span class="small">Hasil dalam bentuk RREF.</span></div>`;document.getElementById('solutionArea').innerHTML=solution;const stepsArea=document.getElementById('stepsArea');if(out.ops.length){stepsArea.innerHTML='<h3>📖 Langkah Operasi Baris</h3>';const limit=500;out.ops.slice(0,limit).forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.innerHTML=`<strong>${i+1}.</strong> ${escapeHTML(s)}`;stepsArea.append(d);});if(out.ops.length>limit){const more=document.createElement('p');more.className='small';more.textContent=`Menampilkan ${limit} dari ${out.ops.length} operasi. Untuk matriks besar, operasi dibatasi agar browser tetap ringan.`;stepsArea.append(more);}}else stepsArea.innerHTML='<div class="step">Matriks sudah dalam bentuk RREF.</div>';window.lastRref=out.matrix;window.lastOps=out.ops;document.querySelector('.result-box').scrollIntoView({behavior:'smooth',block:'start'});};worker.onerror=err=>{worker.terminate();URL.revokeObjectURL(url);status.textContent='Gagal';document.getElementById('resultArea').textContent='Perhitungan gagal: '+err.message;};worker.postMessage({matrix:a});}catch(e){document.getElementById('resultArea').innerHTML=`<div class="error">${escapeHTML(e.message)}</div>`;}}
+function resetAll(){currentRows=0;currentCols=0;matrixData=[];document.getElementById('rows').value=3;document.getElementById('cols').value=4;document.getElementById('matrixArea').innerHTML='Tentukan ukuran matriks, kemudian klik "Buat Matriks".';document.getElementById('resultArea').innerHTML='Hasil Gauss-Jordan akan muncul di sini.';document.getElementById('solutionArea').innerHTML='';document.getElementById('stepsArea').innerHTML='';document.getElementById('status').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+function pasteExcel(){navigator.clipboard.readText().then(text=>{if(!text.trim())throw Error('Clipboard kosong');const lines=text.trim().split(/\r?\n/),parsed=lines.map(line=>line.split(/\t|,/));const r=Math.min(MAX_DIM,Math.max(currentRows||1,parsed.length)),c=Math.min(MAX_DIM,Math.max(currentCols||1,...parsed.map(row=>row.length)));document.getElementById('rows').value=r;document.getElementById('cols').value=c;currentRows=r;currentCols=c;matrixData=Array.from({length:r},(_,i)=>Array.from({length:c},(_,j)=>parsed[i]?.[j]??'0'));createMatrix(false);const ed=document.getElementById('largeMatrixInput');if(ed)ed.value=parsed.map(row=>row.join('\t')).join('\n');else for(let i=0;i<r;i++)for(let j=0;j<c;j++){const input=document.getElementById(`m-${i}-${j}`);if(input)input.value=parsed[i]?.[j]??0;} }).catch(e=>alert('Paste gagal: '+e.message));}
+function copyMatrix(){const ed=document.getElementById('largeMatrixInput');const text=ed?ed.value:matrixData.map(row=>row.join('\t')).join('\n');navigator.clipboard.writeText(text).then(()=>alert('Matriks input disalin.')).catch(()=>alert('Clipboard tidak tersedia; salin manual.'));}
+function downloadRref(){if(!window.lastRref)return alert('Hitung RREF terlebih dahulu.');const text=matrixCSV(window.lastRref),blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hasil-rref-matriks.csv';a.click();URL.revokeObjectURL(url);}
+function downloadSteps(){if(!window.lastOps)return alert('Hitung terlebih dahulu.');const txt=window.lastOps.map((s,i)=>`${i+1}. ${s}`).join('\n');const blob=new Blob([txt],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='langkah-operasi-rref.txt';a.click();URL.revokeObjectURL(url);}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#rows,#cols'))createMatrix();});
+
+</script>
 </body>
-
 </html>
